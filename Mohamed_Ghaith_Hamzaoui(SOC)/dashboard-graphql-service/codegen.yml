@@ -1,0 +1,16 @@
+overwrite: true
+schema: "src/graphql/schema/**/*.graphql"
+documents: null
+generates:
+  src/graphql/generated/graphql.ts:
+    plugins:
+      - "typescript"
+      - "typescript-resolvers"
+    config:
+      contextType: "../common/interfaces/context.interface#GraphQLContext"
+      mappers:
+        Dashboard: "../models/dashboard.model#Dashboard"
+        LineDelay: "../models/mobility.model#LineDelay"
+  ./graphql.schema.json:
+    plugins:
+      - "introspection"

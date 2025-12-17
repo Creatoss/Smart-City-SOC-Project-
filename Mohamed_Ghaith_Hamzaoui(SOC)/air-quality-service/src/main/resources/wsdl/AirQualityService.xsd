@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+            targetNamespace="http://example.com/airquality/ws"
+            xmlns:tns="http://example.com/airquality/ws"
+            elementFormDefault="qualified">
+
+    <!-- ==================== REQUÊTES ==================== -->
+
+    <!-- GetAQIRequest : Pour obtenir l'indice AQI d'une zone -->
+    <xsd:element name="GetAQIRequest">
+        <xsd:complexType>
+            <xsd:sequence>
+                <xsd:element name="zoneName" type="xsd:string"/>
+            </xsd:sequence>
+        </xsd:complexType>
+    </xsd:element>
+
+    <!-- GetAQIResponse : Réponse avec le rapport AQI -->
+    <xsd:element name="GetAQIResponse">
+        <xsd:complexType>
+            <xsd:sequence>
+                <xsd:element name="airQualityReport" type="tns:AirQualityReport"/>
+            </xsd:sequence>
+        </xsd:complexType>
+    </xsd:element>
+
+    <!-- GetPollutantRequest : Pour obtenir les niveaux de polluants -->
+    <xsd:element name="GetPollutantRequest">
+        <xsd:complexType>
+            <xsd:sequence>
+                <xsd:element name="zoneName" type="xsd:string"/>
+                <xsd:element name="dateFrom" type="xsd:date"/>
+                <xsd:element name="dateTo" type="xsd:date"/>
+            </xsd:sequence>
+        </xsd:complexType>
+    </xsd:element>
+
+    <!-- GetPollutantResponse : Réponse avec les données de polluants -->
+    <xsd:element name="GetPollutantResponse">
+        <xsd:complexType>
+            <xsd:sequence>
+                <xsd:element name="pollutantData" type="tns:PollutantData"
+                             maxOccurs="unbounded" minOccurs="0"/>
+            </xsd:sequence>
+        </xsd:complexType>
+    </xsd:element>
+
+    <!-- CompareZonesRequest : Pour comparer deux zones -->
+    <xsd:element name="CompareZonesRequest">
+        <xsd:complexType>
+            <xsd:sequence>
+                <xsd:element name="zoneA" type="xsd:string"/>
+                <xsd:element name="zoneB" type="xsd:string"/>
+            </xsd:sequence>
+        </xsd:complexType>
+    </xsd:element>
+
+    <!-- CompareZonesResponse : Réponse avec la comparaison -->
+    <xsd:element name="CompareZonesResponse">
+        <xsd:complexType>
+            <xsd:sequence>
+                <xsd:element name="comparisonResult" type="tns:ComparisonResult"/>
+            </xsd:sequence>
+        </xsd:complexType>
+    </xsd:element>
+
+    <!-- ==================== TYPES COMPLEXES ==================== -->
+
+    <!-- AirQualityReport : Rapport de qualité de l'air -->
+    <xsd:complexType name="AirQualityReport">
+        <xsd:sequence>
+            <xsd:element name="zoneName" type="xsd:string"/>
+            <xsd:element name="AQIValue" type="xsd:int"/>
+            <xsd:element name="healthLevel" type="xsd:string"/>
+            <xsd:element name="timestamp" type="xsd:dateTime"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <!-- PollutantData : Données d'un polluant spécifique -->
+    <xsd:complexType name="PollutantData">
+        <xsd:sequence>
+            <xsd:element name="pollutantType" type="xsd:string"/>
+            <xsd:element name="concentrationValue" type="xsd:float"/>
+            <xsd:element name="unit" type="xsd:string"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <!-- ComparisonResult : Résultat de comparaison entre deux zones -->
+    <xsd:complexType name="ComparisonResult">
+        <xsd:sequence>
+            <xsd:element name="zoneAReport" type="tns:AirQualityReport"/>
+            <xsd:element name="zoneBReport" type="tns:AirQualityReport"/>
+            <xsd:element name="comparisonSummary" type="xsd:string"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+</xsd:schema>

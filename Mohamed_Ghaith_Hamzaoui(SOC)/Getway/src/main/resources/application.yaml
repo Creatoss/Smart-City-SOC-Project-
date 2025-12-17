@@ -1,0 +1,46 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: gateway
+  cloud:
+    gateway:
+      routes:
+        # REST service (8081)
+        - id: rest-service
+          uri: http://rest:8081
+          predicates:
+            - Path=/api/**
+
+        # GraphQL service (8083)
+        - id: graphql-service
+          uri: http://graphql:8083
+          predicates:
+            - Path=/graphql/**
+
+        # SOAP service (8082) exposed as /airquality/**
+        - id: soap-service
+          uri: http://soap:8082
+          predicates:
+            - Path=/ws
+
+        # gRPC service (8084)
+        - id: grpc-service
+          uri: https://grpc:8084
+          predicates:
+            - Path=/grpc
+
+      globalcors:
+        corsConfigurations:
+          '[/**]':
+            allowedOrigins:
+              - "http://localhost:3000"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowedHeaders:
+              - "*"
+            allowCredentials: true

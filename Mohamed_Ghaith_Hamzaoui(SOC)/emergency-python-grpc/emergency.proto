@@ -1,0 +1,59 @@
+syntax = "proto3";
+
+package emergency;
+
+service EmergencyService {
+    // Send emergency alert
+    rpc SendAlert (EmergencyRequest) returns (EmergencyResponse);
+    
+    // Stream emergencies in real-time
+    rpc StreamEmergencies (StreamRequest) returns (stream Emergency);
+    
+    // Check if area has emergencies
+    rpc CheckArea (AreaCheck) returns (AreaStatus);
+}
+
+message EmergencyRequest {
+    string type = 1;            
+    double latitude = 2;
+    double longitude = 3;
+    string description = 4;
+    int32 severity = 5;         
+    string reporter_id = 6;
+}
+
+message EmergencyResponse {
+    string emergency_id = 1;
+    string status = 2;
+    string message = 3;
+    int64 timestamp = 4;
+}
+
+message Emergency {
+    string id = 1;
+    string type = 2;
+    double latitude = 3;
+    double longitude = 4;
+    string description = 5;
+    int32 severity = 6;
+    string status = 7;          // active, resolved
+    string reporter_id = 8;
+    int64 timestamp = 9;
+}
+
+message StreamRequest {
+    repeated string types = 1;
+    optional int32 min_severity = 2;
+}
+
+message AreaCheck {
+    double latitude = 1;
+    double longitude = 2;
+    double radius_km = 3;       // Search radius
+}
+
+message AreaStatus {
+    bool has_emergency = 1;
+    int32 count = 2;
+    repeated Emergency emergencies = 3;
+}

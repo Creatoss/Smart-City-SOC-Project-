@@ -1,0 +1,108 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type DashboardOverview {
+  timestamp: String!
+  lastUpdate: String!
+  activeAlerts: Int!
+  mobilityScore: Float!
+  airQualityScore: Float!
+  emergencyResponseScore: Float!
+  overallCityIndex: Float!
+}
+
+type LineDelay {
+  lineId: String!
+  lineName: String!
+  averageDelay: Float!
+  delayTrend: Trend!
+  affectedStations: [String!]!
+}
+
+enum Trend {
+  IMPROVING
+  STABLE
+  WORSENING
+  UNKNOWN
+}
+
+type MonthlyAQI {
+  month: String!
+  averageAQI: Float!
+  minAQI: Float!
+  maxAQI: Float!
+  improvement: Float!
+}
+
+type AlertTypeCount {
+  type: EmergencyType!
+  count: Int!
+  trend: Trend!
+}
+
+enum EmergencyType {
+  ACCIDENT
+  FIRE
+  MEDICAL
+  SECURITY
+  INFRASTRUCTURE
+  OTHER
+}
+
+type CityHealthIndex {
+  score: Float!
+  trend: Trend!
+  lastUpdated: String!
+  components: [ComponentScore!]!
+}
+
+type ComponentScore {
+  name: String!
+  score: Float!
+  weight: Float!
+}
+
+type PeakHour {
+  hour: String!
+  intensity: Float!
+}
+
+type MobilityStats {
+  totalTripsToday: Int!
+  averageDelay: Float!
+  delayedLinesCount: Int!
+  peakHours: [PeakHour!]!
+  congestionLevel: CongestionLevel!
+}
+
+enum CongestionLevel {
+  LOW
+  MEDIUM
+  HIGH
+  SEVERE
+}
+
+type Query {
+  dashboardOverview: DashboardOverview!
+  topDelayedLines(limit: Int = 5): [LineDelay!]!
+  averageAQIbyMonth(year: Int = 2024): [MonthlyAQI!]!
+  alertsCountByType: [AlertTypeCount!]!
+  cityHealthIndex: CityHealthIndex!
+  mobilityStats(timeRange: TimeRangeInput): MobilityStats!
+}
+
+input TimeRangeInput {
+  range: TimeRange!
+  startDate: String
+  endDate: String
+}
+
+enum TimeRange {
+  TODAY
+  LAST_7_DAYS
+  LAST_30_DAYS
+  THIS_MONTH
+  THIS_YEAR
+  CUSTOM
+}

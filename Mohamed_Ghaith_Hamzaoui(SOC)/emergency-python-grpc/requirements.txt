@@ -1,0 +1,37 @@
+
+grpcio
+grpcio-tools
+grpcio-reflection
+grpcio-health-checking
+protobuf
+
+# 2. Web & REST (Gateway optionnel)
+Flask
+Flask-CORS
+requests
+Werkzeug
+
+# 3. Base de données (optionnel)
+psycopg2-binary
+redis
+sqlalchemy
+# 4. Utilitaires
+python-dotenv
+click
+colorama
+pytz
+
+# 5. Logging & Monitoring
+structlog
+prometheus-client
+pyinstrument
+
+
+# 7. Sérialisation
+ujson
+orjson
+
+# 8. Networking
+aiohttp
+httpx
+

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+                  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+                  xmlns:tns="http://example.com/airquality/ws"
+                  xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                  targetNamespace="http://example.com/airquality/ws">
+
+    <wsdl:types>
+        <xsd:schema>
+            <xsd:import namespace="http://soc.com/airquality/ws"
+                        schemaLocation="AirQualityService.xsd"/>
+        </xsd:schema>
+    </wsdl:types>
+
+    <!-- Messages pour GetAirQualityIndexByZone -->
+    <wsdl:message name="GetAQIRequest">
+        <wsdl:part element="tns:GetAQIRequest" name="parameters"/>
+    </wsdl:message>
+    <wsdl:message name="GetAQIResponse">
+        <wsdl:part element="tns:GetAQIResponse" name="parameters"/>
+    </wsdl:message>
+
+    <!-- Messages pour GetPollutantLevels -->
+    <wsdl:message name="GetPollutantRequest">
+        <wsdl:part element="tns:GetPollutantRequest" name="parameters"/>
+    </wsdl:message>
+    <wsdl:message name="GetPollutantResponse">
+        <wsdl:part element="tns:GetPollutantResponse" name="parameters"/>
+    </wsdl:message>
+
+    <!-- Messages pour CompareZones -->
+    <wsdl:message name="CompareZonesRequest">
+        <wsdl:part element="tns:CompareZonesRequest" name="parameters"/>
+    </wsdl:message>
+    <wsdl:message name="CompareZonesResponse">
+        <wsdl:part element="tns:CompareZonesResponse" name="parameters"/>
+    </wsdl:message>
+
+    <!-- Port Type (interface) -->
+    <wsdl:portType name="AirQualityPortType">
+        <wsdl:operation name="GetAirQualityIndexByZone">
+            <wsdl:input message="tns:GetAQIRequest"/>
+            <wsdl:output message="tns:GetAQIResponse"/>
+        </wsdl:operation>
+
+        <wsdl:operation name="GetPollutantLevels">
+            <wsdl:input message="tns:GetPollutantRequest"/>
+            <wsdl:output message="tns:GetPollutantResponse"/>
+        </wsdl:operation>
+
+        <wsdl:operation name="CompareZones">
+            <wsdl:input message="tns:CompareZonesRequest"/>
+            <wsdl:output message="tns:CompareZonesResponse"/>
+        </wsdl:operation>
+    </wsdl:portType>
+
+    <!-- Binding (SOAP) -->
+    <wsdl:binding name="AirQualityBinding" type="tns:AirQualityPortType">
+        <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+
+        <wsdl:operation name="GetAirQualityIndexByZone">
+            <soap:operation soapAction=""/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+
+        <wsdl:operation name="GetPollutantLevels">
+            <soap:operation soapAction=""/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+
+        <wsdl:operation name="CompareZones">
+            <soap:operation soapAction=""/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+    </wsdl:binding>
+
+    <!-- Service -->
+    <wsdl:service name="AirQualityService">
+        <wsdl:port name="AirQualityPort" binding="tns:AirQualityBinding">
+            <soap:address location="http://localhost:8082/ws"/>
+        </wsdl:port>
+    </wsdl:service>
+
+</wsdl:definitions>

@@ -1,0 +1,87 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16
+    container_name: soc-db
+    environment:
+      POSTGRES_DB: soc
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: enicar2024
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+  gateway:
+    image: soc-gateway
+    build:
+      context: ./Getway
+      dockerfile: Dockerfile
+    environment:
+      DATABASE_URL: jdbc:postgresql://db:5432/soc
+      DATABASE_USERNAME: postgres
+      DATABASE_PASSWORD: enicar2024
+    depends_on:
+      - db
+      - graphql
+      - soap
+      - rest
+      - grpc
+    ports:
+      - "8080:8080"
+
+  rest:
+    image: soc-rest
+    build:
+      context: ./PublicTransport
+      dockerfile: Dockerfile
+    environment:
+      DATABASE_URL: jdbc:postgresql://db:5432/soc
+      DATABASE_USERNAME: postgres
+      DATABASE_PASSWORD: enicar2024
+
+  graphql:
+    image: soc-graphql
+    build:
+      context: ./dashboard-graphql-service
+      dockerfile: Dockerfile
+    environment:
+      DATABASE_URL: jdbc:postgresql://db:5432/soc
+      DATABASE_USERNAME: postgres
+      DATABASE_PASSWORD: enicar2024
+    ports:
+      - "8083:3000"
+    depends_on:
+      - db
+
+  soap:
+    image: soc-soap
+    build:
+      context: ./air-quality-service
+      dockerfile: Dockerfile
+    environment:
+      DATABASE_URL: jdbc:postgresql://db:5432/soc
+      DATABASE_USERNAME: postgres
+      DATABASE_PASSWORD: enicar2024
+    ports:
+      - "8082:8082"
+    depends_on:
+      - db
+
+  grpc:
+    image: soc-grpc
+    build:
+      context: ./emergency-python-grpc
+      dockerfile: Dockerfile
+    environment:
+      DATABASE_URL: jdbc:postgresql://db:5432/soc
+      DATABASE_USERNAME: postgres
+      DATABASE_PASSWORD: enicar2024
+    ports:
+      - "8084:8084"
+    depends_on:
+      - db
+
+volumes:
+  db-data:
